@@ -316,7 +316,7 @@ body.is-started .glow {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.1rem;
+  gap: 1.35rem;
 }
 
 .gallery-frame[hidden] {
@@ -325,15 +325,30 @@ body.is-started .glow {
 
 .slides {
   position: relative;
+  z-index: 1;
   width: min(92vw, calc(min(72dvh, 72vh) * 9 / 16));
   aspect-ratio: 9 / 16;
   max-height: min(72dvh, 72vh);
   border-radius: 28px;
-  overflow: hidden;
+  overflow: visible;
   background: transparent;
 }
 
+.slides::before {
+  content: "";
+  position: absolute;
+  inset: -1.35rem -1.15rem -0.85rem;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 42px;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(255, 255, 255, 0.42) 46%, rgba(255, 248, 246, 0.28) 64%, rgba(255, 255, 255, 0.08) 78%, transparent 90%);
+  filter: blur(14px);
+}
+
 .gallery-kicker {
+  position: relative;
+  z-index: 3;
   margin: 0;
   padding: 0.38rem 0.9rem;
   border-radius: 999px;
@@ -351,9 +366,21 @@ body.is-started .glow {
   position: absolute;
   inset: 0;
   opacity: 0;
-  z-index: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: inherit;
   transform: scale(1.04);
   transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 47%, transparent 48%, rgba(255, 255, 255, 0.16) 70%, rgba(255, 250, 248, 0.58) 88%, rgba(255, 255, 255, 0.86) 100%);
 }
 
 .slide-smile {
@@ -390,6 +417,8 @@ body.is-started .glow {
 }
 
 .gallery-caption {
+  position: relative;
+  z-index: 4;
   margin: 0;
   padding: 0.45rem 1rem;
   border-radius: 999px;
@@ -566,6 +595,11 @@ body.is-started .glow {
     max-height: min(68dvh, 68vh);
     border-radius: 22px;
   }
+
+  .slides::before {
+    inset: -1rem -0.85rem -0.65rem;
+    border-radius: 32px;
+  }
 }
 
 @media (max-width: 420px) {
@@ -575,7 +609,7 @@ body.is-started .glow {
 
   .gallery-frame {
     width: min(94vw, 860px);
-    gap: 0.8rem;
+    gap: 1.05rem;
   }
 }
 
