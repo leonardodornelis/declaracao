@@ -337,13 +337,18 @@ body.is-started .glow {
 .slides::before {
   content: "";
   position: absolute;
-  inset: -1.35rem -1.15rem -0.85rem;
+  inset: -1.55rem -1.35rem -0.95rem;
   z-index: 0;
   pointer-events: none;
-  border-radius: 42px;
+  border-radius: 44px;
   background:
-    radial-gradient(ellipse at 50% 48%, rgba(255, 255, 255, 0.42) 46%, rgba(255, 248, 246, 0.28) 64%, rgba(255, 255, 255, 0.08) 78%, transparent 90%);
-  filter: blur(14px);
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.82) 0%, rgba(255, 248, 246, 0.34) 16%, transparent 32%),
+    linear-gradient(to top, rgba(255, 255, 255, 0.82) 0%, rgba(255, 248, 246, 0.34) 16%, transparent 32%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.82) 0%, rgba(255, 248, 246, 0.34) 14%, transparent 30%),
+    linear-gradient(to left, rgba(255, 255, 255, 0.82) 0%, rgba(255, 248, 246, 0.34) 14%, transparent 30%);
+  filter: blur(12px);
+  -webkit-mask-image: radial-gradient(ellipse 68% 74% at 50% 48%, transparent 64%, #000 76%, #000 90%, transparent 100%);
+  mask-image: radial-gradient(ellipse 68% 74% at 50% 48%, transparent 64%, #000 76%, #000 90%, transparent 100%);
 }
 
 .gallery-kicker {
@@ -371,16 +376,6 @@ body.is-started .glow {
   border-radius: inherit;
   transform: scale(1.04);
   transition: opacity 1.2s ease, transform 1.2s ease;
-}
-
-.slide::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 50% 47%, transparent 48%, rgba(255, 255, 255, 0.16) 70%, rgba(255, 250, 248, 0.58) 88%, rgba(255, 255, 255, 0.86) 100%);
 }
 
 .slide-smile {
@@ -597,7 +592,7 @@ body.is-started .glow {
   }
 
   .slides::before {
-    inset: -1rem -0.85rem -0.65rem;
+    inset: -1.15rem -1rem -0.7rem;
     border-radius: 32px;
   }
 }
