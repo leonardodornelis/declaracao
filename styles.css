@@ -25,7 +25,8 @@ body {
   overflow: hidden;
   color: var(--white);
   font-family: "Cormorant Garamond", Georgia, serif;
-  background: var(--edge);
+  background:
+    radial-gradient(circle at 50% 46%, #ff8a96 0%, var(--center) 18%, var(--mid) 52%, #6d0d1c 78%, var(--edge) 100%);
 }
 
 .glow,
@@ -36,52 +37,7 @@ body {
 }
 
 .glow {
-  display: block;
-  left: 50%;
-  top: 46%;
-  right: auto;
-  bottom: auto;
-  z-index: 0;
-  width: 280px;
-  height: 258px;
-  background: radial-gradient(circle at 50% 46%, #ff8a96 0%, var(--center) 18%, var(--mid) 52%, #6d0d1c 78%, var(--edge) 100%);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92'%3E%3Cpath fill='black' d='M50 86C22 68 6 50 6 32 6 16 18 8 31 8c8 0 15 5 19 13 4-8 11-13 19-13 13 0 25 8 25 24 0 18-16 36-44 54z'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92'%3E%3Cpath fill='black' d='M50 86C22 68 6 50 6 32 6 16 18 8 31 8c8 0 15 5 19 13 4-8 11-13 19-13 13 0 25 8 25 24 0 18-16 36-44 54z'/%3E%3C/svg%3E") center / contain no-repeat;
-  transform: translate(-50%, -50%) scale(0.35);
-  animation: halo-open 2s ease-out forwards;
-}
-
-@keyframes halo-open {
-  from {
-    transform: translate(-50%, -50%) scale(0.35);
-  }
-  to {
-    transform: translate(-50%, -50%) scale(1);
-  }
-}
-
-.opening-heart {
-  position: fixed;
-  left: 50%;
-  top: 46%;
-  z-index: 1;
-  width: 140px;
-  height: 129px;
-  pointer-events: none;
-  background: radial-gradient(circle at 50% 46%, #ff8a96 0%, var(--center) 18%, var(--mid) 52%, #6d0d1c 78%, var(--edge) 100%);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92'%3E%3Cpath fill='black' d='M50 86C22 68 6 50 6 32 6 16 18 8 31 8c8 0 15 5 19 13 4-8 11-13 19-13 13 0 25 8 25 24 0 18-16 36-44 54z'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92'%3E%3Cpath fill='black' d='M50 86C22 68 6 50 6 32 6 16 18 8 31 8c8 0 15 5 19 13 4-8 11-13 19-13 13 0 25 8 25 24 0 18-16 36-44 54z'/%3E%3C/svg%3E") center / contain no-repeat;
-  transform: translate(-50%, -50%) scale(0.72);
-  animation: heart-grow 1.8s ease-out forwards;
-}
-
-@keyframes heart-grow {
-  from {
-    transform: translate(-50%, -50%) scale(0.72);
-  }
-  to {
-    transform: translate(-50%, -50%) scale(1);
-  }
+  display: none;
 }
 
 .vignette {
@@ -135,7 +91,7 @@ body {
 
 .love-title {
   font-family: "Great Vibes", "Cormorant Garamond", cursive;
-  font-size: 1.15rem;
+  font-size: clamp(3.1rem, 12vw, 9.2rem);
   line-height: 0.9;
   letter-spacing: 0.02em;
   color: #fff;
@@ -480,7 +436,7 @@ body {
   }
 
   .love-title {
-    font-size: 1.15rem;
+    font-size: clamp(2.8rem, 16vw, 5.2rem);
   }
 
   .finale-heart {
@@ -516,7 +472,7 @@ body {
 
 @media (max-height: 520px) and (orientation: landscape) {
   .love-title {
-    font-size: 1.15rem;
+    font-size: clamp(2.4rem, 10vh, 4.4rem);
   }
 
   .slides {
@@ -529,12 +485,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .love-title {
     animation: none;
-  }
-
-  .opening-heart,
-  .glow {
-    animation: none;
-    transform: translate(-50%, -50%) scale(1);
   }
 
   .slide,
