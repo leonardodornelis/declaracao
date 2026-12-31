@@ -5,85 +5,136 @@ const PHRASES = [
   "Je t'aime",
   "Ich liebe dich",
   "Ti amo",
-  "愛してる",
-  "我爱你",
-  "사랑해",
-  "أحبك",
-  "Я тебя люблю",
-  "मैं तुमसे प्यार करता हूँ",
-  "Seni seviyorum",
+  "Te iubesc",
+  "T'estimo",
+  "Quérote",
+  "T'aimi",
+  "Jau t'ador",
+  "At amo",
+  "Ti tengu caru",
+  "Ti amu",
+  "O soi di baine",
+  "Dji t'inme",
+  "Te quiero",
   "Ik hou van jou",
   "Jag älskar dig",
-  "Kocham cię",
-  "אני אוהב אותך",
-  "ฉันรักคุณ",
-  "Anh yêu em",
-  "Aku cinta kamu",
-  "Te iubesc",
-  "Miluji tě",
-  "Szeretlek",
-  "Rakastan sinua",
   "Jeg elsker dig",
   "Jeg elsker deg",
-  "Я тебе кохаю",
-  "دوستت دارم",
-  "Nakupenda",
-  "Mahal kita",
-  "Tá grá agam duit",
-  "Rwy'n dy garu di",
-  "Mi amas vin",
-  "Volim te",
-  "Обичам те",
-  "Σ'αγαπώ",
   "Ég elska þig",
-  "Ma armastan sind",
-  "Es mīlu tevi",
-  "Aš tave myliu",
-  "Ljubim te",
-  "Të dua",
-  "Men seni süýýärin",
-  "Мен сені сүйемін",
-  "Saya cinta padamu",
-  "আমি তোমাকে ভালোবাসি",
-  "میں تم سے پیار کرتا ہوں",
-  "நான் உன்னை காதலிக்கிறேன்",
-  "నేను నిన్ను ప్రేమిస్తున్నాను",
-  "मी तुझ्यावर प्रेम करतो",
-  "હું તને પ્રેમ કરું છું",
-  "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ",
-  "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു",
-  "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ",
-  "म तिमीलाई माया गर्छु",
-  "මම ඔයාට ආදරෙයි",
-  "ខ្ញុំស្រលាញ់អ្នក",
-  "ຂ້ອຍຮັກເຈົ້າ",
-  "ငါမင်းကိုချစ်တယ်",
-  "Би чамд хайртай",
-  "მე შენ მიყვარხარ",
-  "Ես քեզ սիրում եմ",
-  "Mən səni sevirəm",
-  "Men seni sevaman",
-  "T'estimo",
-  "Maite zaitut",
-  "Quérote",
+  "Eg elski teg",
+  "Ek het jou lief",
+  "Ech hun dech gär",
+  "Ik hâld fan dy",
+  "A luv ye",
+  "איך האב דיך ליב",
+  "Я тебя люблю",
+  "Я тебе кохаю",
+  "Kocham cię",
+  "Miluji tě",
   "Ľúbim ťa",
+  "Обичам те",
+  "Volim te",
+  "Волим те",
+  "Ljubim te",
   "Те сакам",
   "Я цябе кахаю",
-  "Ek het jou lief",
-  "Ngiyakuthanda",
-  "Mo nifẹ rẹ",
+  "Volim te puno",
+  "मैं तुमसे प्यार करता हूँ",
+  "আমি তোমাকে ভালোবাসি",
+  "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ",
+  "હું તને પ્રેમ કરું છું",
+  "मी तुझ्यावर प्रेम करतो",
+  "ମୁଁ ତୁମକୁ ଭଲ ପାଏ",
+  "মই তোমাক ভাল পাওঁ",
+  "म तिमीलाई माया गर्छु",
+  "මම ඔයාට ආදරෙයි",
+  "میں تم سے پیار کرتا ہوں",
+  "مان توسان پيار ڪريان ٿو",
+  "بہٕ چھس ژٕ محبت کران",
+  "हांव तुका मोग करता",
+  "हम तोरा सँ प्रेम करैत छी",
+  "我爱你",
+  "我愛你",
+  "ང་ཁྱོད་ལ་དགའ།",
+  "ငါမင်းကိုချစ်တယ်",
+  "愛してる",
+  "사랑해",
+  "أحبك",
+  "אני אוהב אותך",
   "እወድሻለሁ",
+  "የቕረብኩኺ እየ",
   "Ina son ki",
   "Waan ku jeclahay",
   "Inħobbok",
-  "Ech hun dech gär",
+  "Ani jaaladha",
+  "Nakupenda",
+  "Ngiyakuthanda",
+  "Ndiyakuthanda",
+  "Mo nifẹ rẹ",
+  "A hụrụ m gị n'anya",
+  "Ndinokuda",
+  "Ndagukunda",
+  "Nalingi yo",
+  "Dama na la",
+  "Me dɔ wo",
+  "Ke a go rata",
+  "Ke a go rata thata",
+  "Ndimakukonda",
+  "Saya cinta padamu",
+  "Aku cinta kamu",
+  "Mahal kita",
+  "Aku tresna karo kowe",
+  "Abdi bogoh ka anjeun",
+  "Tiako ianao",
   "Aloha wau iā ʻoe",
   "Kei te aroha au ki a koe",
   "Ou te alofa ia te oe",
-  "Te amo",
-  "איך האב דיך ליב",
-  "Nakupenda sana",
-  "Ami tomake bhalobashi",
+  "Gi higugma ko ikaw",
+  "Au domoni iko",
+  "Ua here vau ia oe",
+  "Seni seviyorum",
+  "Mən səni sevirəm",
+  "Мен сені сүйемін",
+  "Men seni sevaman",
+  "Men seni süýýärin",
+  "Мен сени сүйөм",
+  "Мин сине яратам",
+  "Мен سىزنى سۆيىمەن",
+  "Rakastan sinua",
+  "Szeretlek",
+  "Ma armastan sind",
+  "Mun ráhkistan du",
+  "நான் உன்னை காதலிக்கிறேன்",
+  "నేను నిన్ను ప్రేమిస్తున్నాను",
+  "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു",
+  "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ",
+  "ฉันรักคุณ",
+  "ຂ້ອຍຮັກເຈົ້າ",
+  "Gouj gyaez mwngz",
+  "Σ'αγαπώ",
+  "Të dua",
+  "Ես քեզ սիրում եմ",
+  "მე შენ მიყვარხარ",
+  "Maite zaitut",
+  "Tá grá agam duit",
+  "Rwy'n dy garu di",
+  "Tha gaol agam ort",
+  "Da garan ac'hanout",
+  "دوستت دارم",
+  "Ez hej te dikim",
+  "زه تا سره مینه لرم",
+  "Би чамд хайртай",
+  "ខ្ញុំស្រលាញ់អ្នក",
+  "Anh yêu em",
+  "Mi amas vin",
+  "Te amo, vita mea",
+  "Kuyayki",
+  "Rohayhu",
+  "Nimitztlazohtla",
+  "Mwen renmen ou",
+  "Es mīlu tevi",
+  "Aš tave myliu",
+  "Ke a go rata, pelo yaka",
 ];
 
 // Mensagem final. Para incluir um novo parágrafo ditado, acrescente o texto
@@ -284,7 +335,7 @@ function layoutPhrases() {
     const size = sizes[index];
     let chosen = null;
 
-    for (let attempt = 0; attempt < 80; attempt += 1) {
+    for (let attempt = 0; attempt < 180; attempt += 1) {
       const candidate = randomCandidate(size, index + attempt);
       const box = phraseBox(candidate.x, candidate.y, size);
       const inside =
@@ -316,7 +367,16 @@ function layoutPhrases() {
 }
 
 function layoutFits(targets) {
-  return targets.length === phraseNodes.length && targets.every(Boolean);
+  if (targets.length !== phraseNodes.length || targets.some((target) => !target)) return false;
+  const sizes = measurePhrases();
+  const gap = isMobile() ? 4 : 8;
+  const boxes = targets.map((target, index) => phraseBox(target.x, target.y, sizes[index]));
+  for (let i = 0; i < boxes.length; i += 1) {
+    for (let j = i + 1; j < boxes.length; j += 1) {
+      if (boxesOverlap(boxes[i], boxes[j], gap)) return false;
+    }
+  }
+  return true;
 }
 
 function layoutPhrasesFitted() {
@@ -492,8 +552,25 @@ function renderFinaleMessage() {
   FINALE_PARAGRAPHS.forEach((paragraph) => {
     const line = document.createElement("p");
     line.className = "finale-paragraph";
-    line.textContent = paragraph;
+    paragraph.split(/\s+/).forEach((word, index, words) => {
+      const span = document.createElement("span");
+      span.className = "finale-word";
+      span.textContent = word;
+      line.appendChild(span);
+      if (index < words.length - 1) line.appendChild(document.createTextNode(" "));
+    });
     body.appendChild(line);
+  });
+}
+
+function revealFinaleWords() {
+  if (!finaleEl) return;
+  const words = [...finaleEl.querySelectorAll(".finale-word")];
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  words.forEach((word, index) => {
+    word.classList.remove("is-shown");
+    const delay = reduceMotion ? 0 : 280 + index * 90;
+    window.setTimeout(() => word.classList.add("is-shown"), delay);
   });
 }
 
@@ -504,7 +581,10 @@ function showFinale() {
   const frame = gallery.querySelector(".gallery-frame");
   if (frame) frame.hidden = true;
   finaleEl.hidden = false;
-  requestAnimationFrame(() => finaleEl.classList.add("is-visible"));
+  requestAnimationFrame(() => {
+    finaleEl.classList.add("is-visible");
+    revealFinaleWords();
+  });
 }
 
 function startGallery() {

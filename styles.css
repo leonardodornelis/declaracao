@@ -183,6 +183,17 @@ body {
   line-height: 1.1;
 }
 
+.finale-word {
+  opacity: 0;
+  filter: blur(4px);
+  transition: opacity 0.8s ease, filter 0.8s ease;
+}
+
+.finale-word.is-shown {
+  opacity: 1;
+  filter: blur(0);
+}
+
 .love-btn.is-started .love-hint {
   opacity: 0;
 }
@@ -414,7 +425,13 @@ body {
   }
 
   .slide,
-  .gallery {
+  .gallery,
+  .finale-word {
     transition: none;
+  }
+
+  .finale-word {
+    opacity: 1;
+    filter: none;
   }
 }
