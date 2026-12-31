@@ -333,11 +333,14 @@ const youtubeHost = document.getElementById("youtubeHost");
 const loveHint = document.getElementById("loveHint");
 const finaleEl = document.getElementById("finale");
 const musicToggle = document.getElementById("musicToggle");
+const volumeSlider = document.getElementById("volumeSlider");
+const heartParticles = document.getElementById("heartParticles");
 
 const phraseNodes = [];
 const preloadedPhotos = [];
 let started = false;
 let musicPaused = false;
+let musicVolume = 100;
 let galleryIndex = 0;
 let galleryTimer = null;
 let layoutTargets = [];
@@ -767,7 +770,7 @@ function toggleMusic() {
   if (musicPaused) {
     musicPaused = false;
     youtubePlayer.unMute();
-    youtubePlayer.setVolume(100);
+    applyMusicVolume();
     youtubePlayer.playVideo();
   } else {
     musicPaused = true;
@@ -786,7 +789,7 @@ function playYouTubeNow() {
   youtubePlayPending = false;
   youtubePriming = false;
   youtubePlayer.unMute();
-  youtubePlayer.setVolume(100);
+  applyMusicVolume();
   if (!isNearVocalStart()) {
     youtubePlayer.seekTo(YOUTUBE_VOCAL_START, true);
   }
@@ -893,6 +896,43 @@ function loadYouTubeApi() {
   }
 }
 
+function applyMusicVolume() {
+  if (!youtubePlayer || typeof youtubePlayer.setVolume !== "function") return;
+  youtubePlayer.setVolume(musicVolume);
+  if (!started || musicPaused) return;
+  if (musicVolume === 0 && typeof youtubePlayer.mute === "function") {
+    youtubePlayer.mute();
+  } else if (typeof youtubePlayer.unMute === "function") {
+    youtubePlayer.unMute();
+  }
+}
+
+function setMusicVolume(value) {
+  const next = Math.max(0, Math.min(100, Number(value)));
+  musicVolume = Number.isFinite(next) ? next : 100;
+  if (volumeSlider && String(volumeSlider.value) !== String(musicVolume)) {
+    volumeSlider.value = String(musicVolume);
+  }
+  applyMusicVolume();
+}
+
+function createHeartParticles() {
+  if (!heartParticles) return;
+  heartParticles.innerHTML = "";
+  const count = window.innerWidth < 700 ? 12 : 18;
+  for (let i = 0; i < count; i += 1) {
+    const heart = document.createElement("span");
+    heart.className = "heart-particle";
+    heart.textContent = "♥";
+    heart.style.left = `${4 + Math.random() * 92}%`;
+    heart.style.setProperty("--heart-size", `${(0.62 + Math.random() * 0.7).toFixed(2)}rem`);
+    heart.style.setProperty("--heart-duration", `${(9 + Math.random() * 7).toFixed(2)}s`);
+    heart.style.setProperty("--heart-delay", `${(-Math.random() * 12).toFixed(2)}s`);
+    heart.style.setProperty("--heart-drift", `${(Math.random() * 36 - 18).toFixed(1)}px`);
+    heartParticles.appendChild(heart);
+  }
+}
+
 function startMusic() {
   playYouTubeNow();
 }
@@ -900,6 +940,7 @@ function startMusic() {
 function startExperience() {
   if (started) return;
   started = true;
+  document.body.classList.add("is-started");
   loveBtn.classList.add("is-started");
   if (loveHint) loveHint.classList.add("is-started");
   startMusic();
@@ -912,6 +953,7 @@ function startExperience() {
 }
 
 createPhrases();
+createHeartParticles();
 preloadGalleryPhotos();
 buildGallery();
 renderFinaleMessage();
@@ -924,6 +966,12 @@ if (musicToggle) {
   musicToggle.addEventListener("click", (event) => {
     event.stopPropagation();
     toggleMusic();
+  });
+}
+if (volumeSlider) {
+  volumeSlider.addEventListener("input", (event) => {
+    event.stopPropagation();
+    setMusicVolume(event.target.value);
   });
 }
 window.addEventListener("resize", () => {

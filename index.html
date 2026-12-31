@@ -20,6 +20,7 @@
   <body>
     <div class="glow" aria-hidden="true"></div>
     <div class="vignette" aria-hidden="true"></div>
+    <div class="heart-particles" id="heartParticles" aria-hidden="true"></div>
 
     <div class="phrases" id="phrases" aria-hidden="true"></div>
 
@@ -34,6 +35,21 @@
 
     <div id="youtubeHost" class="youtube-player" aria-hidden="true"></div>
     <button class="music-toggle" id="musicToggle" type="button" hidden aria-pressed="false" aria-label="Pausar música">Pausar</button>
+    <div class="volume-control" id="volumeControl">
+      <label class="volume-label" for="volumeSlider">
+        <span class="volume-icon" aria-hidden="true">♪</span>
+        <span class="visually-hidden">Volume da música</span>
+      </label>
+      <input
+        class="volume-slider"
+        id="volumeSlider"
+        type="range"
+        min="0"
+        max="100"
+        value="100"
+        aria-label="Volume da música"
+      />
+    </div>
 
     <section
       class="gallery"
