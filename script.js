@@ -696,12 +696,10 @@ function renderFinaleMessage() {
 
 function revealFinaleWords() {
   if (!finaleEl) return;
-  const words = [...finaleEl.querySelectorAll(".finale-word")];
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  words.forEach((word, index) => {
-    word.classList.remove("is-shown");
-    const delay = reduceMotion ? 0 : 280 + index * 90;
-    window.setTimeout(() => word.classList.add("is-shown"), delay);
+  const lines = [...finaleEl.querySelectorAll(".finale-paragraph")];
+  lines.forEach((line, index) => {
+    line.classList.remove("is-shown");
+    window.setTimeout(() => line.classList.add("is-shown"), 350 + index * 850);
   });
 }
 
