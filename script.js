@@ -87,7 +87,6 @@ const PHRASES = [
   "Abdi bogoh ka anjeun",
   "Tiako ianao",
   "Aloha wau iā ʻoe",
-  "Kei te aroha au ki a koe",
   "Ou te alofa ia te oe",
   "Gi higugma ko ikaw",
   "Au domoni iko",
@@ -135,6 +134,121 @@ const PHRASES = [
   "Es mīlu tevi",
   "Aš tave myliu",
   "Ke a go rata, pelo yaka",
+  "Сэ шІу усэлъэгъу",
+  "Txin yaxtakuq",
+  "አፈቅርሻለሁ።",
+  "أنا أحبك",
+  "كنبغيك",
+  "بحبك",
+  "T'aimo",
+  "Սիրում եմ քեզ",
+  "Կը սիրեմ քեզ",
+  "Ti voi",
+  "মই আপোনাক ভালপাওঁ",
+  "Quiérote",
+  "Kisakihitin",
+  "Munsmawa",
+  "M'bi fe",
+  "мин һине яратам",
+  "I liab di",
+  "Nalikutemwa",
+  "আমি আপনাকে ভালোবাসি।",
+  "Namumùtan taka",
+  "Karout a ran ac'hanout",
+  "Go-nóhkwa’",
+  "Nta amabo",
+  "Gihigugma ko ikaw",
+  "Oupus oku diya",
+  "Ta ama yo",
+  "Ai ranam dai",
+  "Hu guiaya hao",
+  "ᎬᎨᏳᎢ",
+  "Nemehotȧtse",
+  "𠊎愛你",
+  "侬爱你",
+  "Chi hollo li",
+  "Ai tong ngonuk",
+  "Эпĕ сана юрататăп",
+  "Ich liibe-dich",
+  "Guminavo zou diau",
+  "My a'th kar",
+  "Ecenokecis",
+  "Diiawachisshik",
+  "Inggegegman ta kaw",
+  "Aheri",
+  "Вә э ни",
+  "Ңə э ни",
+  "Mme ama fi",
+  "Ig elsker dig",
+  "Me lↄ wo",
+  "Te quieru",
+  "Minä rakastan sua",
+  "Ti vuei ben",
+  "Ámote",
+  "Je la z'aime",
+  "Que t'aimi",
+  "Σε φιλῶ",
+  "Asavakkit",
+  "Rojhayhû",
+  "Neet'ihthan",
+  "Mwen renmen w",
+  "Palangga ko ikaw",
+  "Ka hmangai che",
+  "Kuv hlub koj",
+  "Aku sayau nuan",
+  "Ayayaten ka",
+  "Tshemenuadeden",
+  "ᓇᒡᓕᒋᕙᒋᑦ",
+  "Piqpagigikpiñ",
+  "Gráím thú",
+  "Mi luv yuh",
+  "Ketta jaan bettu",
+  "J't'aime",
+  "Фӏыуэ узолъагъу",
+  "Hemmeleɣ-kem",
+  "Би чамд дуртав",
+  "ನಾ ನಿನ್ನ ಪ್ರೀತಿಸ್ತೀನಿ",
+  "Kaluguran daka",
+  "Yatin wajo'",
+  "Kuechum ce",
+  "ǀNamsi ta ge a",
+  "nĩngwendete",
+  "I tangiriko",
+  "Nəsƛ̕éʔ cxʷ",
+  "Ang nono hamjakgo",
+  "Мен сени сюемен",
+  "Xoştim dewê",
+  "Na kuhara",
+  "טי אמו",
+  "Thečhíȟila",
+  "მა სი ქყოროფ",
+  "Nalingi bino",
+  "Suvaičen sinuu",
+  "Na ku lata",
+  "Nkwagala",
+  "Mån æhtsáv duv",
+  "Saya sayang kamu",
+  "ഞാന്‍ നിന്നെ പ്രേമിക്കുന്നു",
+  "Wajb’ila ti’ja",
+  "Bi shimbe hairambi",
+  "Ij io̧kwe eok",
+  "Kesalul",
+  "Ku toulló ñeloosí",
+  "Mam nonga fo",
+  "Nga ebonu",
+  "Ayóó ánííníshní",
+  "Nikugani",
+  "Ninkukunda",
+  "Gizaagi'in",
+  "Iċ lufie þē",
+  "ꦏꦸꦭꦠꦽꦱ꧀ꦤꦥꦚ꧀ꦗꦼꦤꦼꦁꦔꦤ꧀",
+  "ผมรักคุณ",
+  "Mi lavim yu",
+  "ʻOku ou ʻofa ʻia koe",
+  "Ndza ku rhandza",
+  "Nkhukutemwa",
+  "Medɔ wo",
+  "Ndi a ni funa",
 ];
 
 // Mensagem final. Para incluir um novo parágrafo ditado, acrescente o texto
@@ -218,9 +332,12 @@ const kickerEl = document.getElementById("galleryKicker");
 const youtubeHost = document.getElementById("youtubeHost");
 const loveHint = document.getElementById("loveHint");
 const finaleEl = document.getElementById("finale");
+const musicToggle = document.getElementById("musicToggle");
 
 const phraseNodes = [];
+const preloadedPhotos = [];
 let started = false;
+let musicPaused = false;
 let galleryIndex = 0;
 let galleryTimer = null;
 let layoutTargets = [];
@@ -499,6 +616,15 @@ function createPlaceholderSvg(index, title) {
   `)}`;
 }
 
+function preloadGalleryPhotos() {
+  GALLERY.forEach((item) => {
+    const image = new Image();
+    image.decoding = "async";
+    image.src = item.src;
+    preloadedPhotos.push(image);
+  });
+}
+
 function buildGallery() {
   slidesEl.dataset.format = "portrait";
   slidesEl.innerHTML = "";
@@ -508,6 +634,8 @@ function buildGallery() {
     slide.dataset.group = item.group;
     const img = document.createElement("img");
     img.src = item.src;
+    img.loading = "eager";
+    img.decoding = "async";
     img.alt = `${item.caption} (${item.file})`;
     img.dataset.file = item.file;
     img.addEventListener("error", () => {
@@ -605,7 +733,7 @@ function startGallery() {
     window.setTimeout(() => {
       const leaving = slidesEl.querySelectorAll(".slide")[previous];
       if (leaving) leaving.classList.remove("is-leaving");
-    }, 1100);
+    }, 1200);
   }, SLIDE_MS);
 }
 
@@ -628,12 +756,35 @@ function isNearVocalStart() {
   return time !== null && Math.abs(time - YOUTUBE_VOCAL_START) <= 1.25;
 }
 
+function updateMusicToggle() {
+  if (!musicToggle) return;
+  musicToggle.hidden = !started;
+  musicToggle.textContent = musicPaused ? "Retomar" : "Pausar";
+  musicToggle.setAttribute("aria-pressed", musicPaused ? "true" : "false");
+  musicToggle.setAttribute("aria-label", musicPaused ? "Retomar música" : "Pausar música");
+}
+
+function toggleMusic() {
+  if (!started || !youtubePlayer || typeof youtubePlayer.pauseVideo !== "function") return;
+  if (musicPaused) {
+    musicPaused = false;
+    youtubePlayer.unMute();
+    youtubePlayer.setVolume(100);
+    youtubePlayer.playVideo();
+  } else {
+    musicPaused = true;
+    youtubePlayer.pauseVideo();
+  }
+  updateMusicToggle();
+}
+
 function playYouTubeNow() {
   if (!youtubeReady || !youtubePlayer) {
     youtubePlayPending = true;
     loadYouTubeApi();
     return;
   }
+  if (musicPaused) return;
   youtubePlayPending = false;
   youtubePriming = false;
   youtubePlayer.unMute();
@@ -714,7 +865,11 @@ function createYouTubePlayer() {
           }
           return;
         }
-        if (event.data === window.YT.PlayerState.ENDED) {
+        if (musicPaused && event.data === window.YT.PlayerState.PLAYING) {
+          event.target.pauseVideo();
+          return;
+        }
+        if (!musicPaused && event.data === window.YT.PlayerState.ENDED) {
           event.target.seekTo(YOUTUBE_VOCAL_START, true);
           event.target.playVideo();
         }
@@ -750,6 +905,7 @@ function startExperience() {
   loveBtn.classList.add("is-started");
   if (loveHint) loveHint.classList.add("is-started");
   startMusic();
+  updateMusicToggle();
   revealAndSpread();
 
   window.setTimeout(() => {
@@ -758,6 +914,7 @@ function startExperience() {
 }
 
 createPhrases();
+preloadGalleryPhotos();
 buildGallery();
 renderFinaleMessage();
 loadYouTubeApi();
@@ -765,6 +922,12 @@ window.setInterval(pauseYouTubeIfIdle, 800);
 
 loveBtn.addEventListener("click", startExperience);
 if (loveHint) loveHint.addEventListener("click", startExperience);
+if (musicToggle) {
+  musicToggle.addEventListener("click", (event) => {
+    event.stopPropagation();
+    toggleMusic();
+  });
+}
 window.addEventListener("resize", () => {
   window.clearTimeout(window.__phraseResizeTimer);
   window.__phraseResizeTimer = window.setTimeout(reflowPhrases, 120);
