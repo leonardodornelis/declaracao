@@ -1,0 +1,637 @@
+const PHRASES = [
+  "Eu te amo",
+  "I love you",
+  "Te amo",
+  "Je t'aime",
+  "Ich liebe dich",
+  "Ti amo",
+  "愛してる",
+  "我爱你",
+  "사랑해",
+  "أحبك",
+  "Я тебя люблю",
+  "मैं तुमसे प्यार करता हूँ",
+  "Seni seviyorum",
+  "Ik hou van jou",
+  "Jag älskar dig",
+  "Kocham cię",
+  "אני אוהב אותך",
+  "ฉันรักคุณ",
+  "Anh yêu em",
+  "Aku cinta kamu",
+  "Te iubesc",
+  "Miluji tě",
+  "Szeretlek",
+  "Rakastan sinua",
+  "Jeg elsker dig",
+  "Jeg elsker deg",
+  "Я тебе кохаю",
+  "دوستت دارم",
+  "Nakupenda",
+  "Mahal kita",
+  "Tá grá agam duit",
+  "Rwy'n dy garu di",
+  "Mi amas vin",
+  "Volim te",
+  "Обичам те",
+  "Σ'αγαπώ",
+  "Ég elska þig",
+  "Ma armastan sind",
+  "Es mīlu tevi",
+  "Aš tave myliu",
+  "Ljubim te",
+  "Të dua",
+  "Men seni süýýärin",
+  "Мен сені сүйемін",
+  "Saya cinta padamu",
+  "আমি তোমাকে ভালোবাসি",
+  "میں تم سے پیار کرتا ہوں",
+  "நான் உன்னை காதலிக்கிறேன்",
+  "నేను నిన్ను ప్రేమిస్తున్నాను",
+  "मी तुझ्यावर प्रेम करतो",
+  "હું તને પ્રેમ કરું છું",
+  "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ",
+  "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു",
+  "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ",
+  "म तिमीलाई माया गर्छु",
+  "මම ඔයාට ආදරෙයි",
+  "ខ្ញុំស្រលាញ់អ្នក",
+  "ຂ້ອຍຮັກເຈົ້າ",
+  "ငါမင်းကိုချစ်တယ်",
+  "Би чамд хайртай",
+  "მე შენ მიყვარხარ",
+  "Ես քեզ սիրում եմ",
+  "Mən səni sevirəm",
+  "Men seni sevaman",
+  "T'estimo",
+  "Maite zaitut",
+  "Quérote",
+  "Ľúbim ťa",
+  "Те сакам",
+  "Я цябе кахаю",
+  "Ek het jou lief",
+  "Ngiyakuthanda",
+  "Mo nifẹ rẹ",
+  "እወድሻለሁ",
+  "Ina son ki",
+  "Waan ku jeclahay",
+  "Inħobbok",
+  "Ech hun dech gär",
+  "Aloha wau iā ʻoe",
+  "Kei te aroha au ki a koe",
+  "Ou te alofa ia te oe",
+  "Te amo",
+  "איך האב דיך ליב",
+  "Nakupenda sana",
+  "Ami tomake bhalobashi",
+];
+
+// Mensagem final. Para incluir um novo parágrafo ditado, acrescente o texto
+// como um novo item no fim desta lista.
+const FINALE_PARAGRAPHS = [
+  "Esse ano se tornou mágico a partir do momento em que eu te conheci.",
+  "No dia em que te conheci, eu estava nervoso e feliz. Achei lindo o jeito como você me olhou. Senti uma conexão especial, como nunca tinha sentido com ninguém.",
+  "Com o passar dos dias, fui me apaixonando. Queria te conhecer mais e fazer parte da sua vida.",
+  "Sou muito feliz com você e amo compartilhar a vida contigo. Tudo isso é muito especial para mim e quero viver isso pelo resto da minha vida.",
+  "O seu jeito, o seu cheiro, o seu sorriso e o seu olhar me fascinam. Você é a pessoa mais importante do mundo para mim.",
+  "Cheguei a um ponto em que não consigo imaginar viver uma vida onde você não exista. Sem você não há vida.",
+  "Nunca imaginei que eu seria tão feliz com uma pessoa tão especial na minha vida. Quero viver uma vida com você.",
+  "Quero que o próximo ano seja mágico para nós dois, e que a gente conquiste tudo junto: não só no próximo ano, mas pelo resto das nossas vidas, tudo o que sempre quisemos.",
+  "Eu te amo, meu amor.",
+];
+
+const PHOTO_COUNT = 20;
+const OPENING_COUNT = 3;
+const SMILE_COUNT = 2;
+
+const GALLERY_CAPTIONS = [
+  "o começo de tudo",
+  "os primeiros dias",
+  "quando tudo começou",
+  "o seu sorriso",
+  "esse sorriso que eu amo",
+  "um dia nosso",
+  "perto de você",
+  "o nosso jeito",
+  "mais um instante",
+  "você e eu",
+  "esse olhar",
+  "um abraço",
+  "a noite de Halloween",
+  "doces e sustos",
+  "nós dois",
+  "Florianópolis",
+  "o mar e nós",
+  "dias de viagem",
+  "areia e sol",
+  "para sempre",
+];
+
+function photoFileName(index) {
+  return `photo-${String(index + 1).padStart(2, "0")}.jpg`;
+}
+
+function galleryGroup(index) {
+  if (index < OPENING_COUNT) return "opening";
+  if (index < OPENING_COUNT + SMILE_COUNT) return "smile";
+  if (index < 12) return "outing";
+  if (index < 14) return "halloween";
+  return "trip";
+}
+
+const GALLERY = Array.from({ length: PHOTO_COUNT }, (_, index) => ({
+  src: `images/${photoFileName(index)}`,
+  fallback: index < 3 ? `images/placeholder-${index + 1}.svg` : "",
+  caption: GALLERY_CAPTIONS[index],
+  group: galleryGroup(index),
+  file: photoFileName(index),
+}));
+
+const SPREAD_MS = 10000;
+const SLIDE_MS = 4200;
+const YOUTUBE_ID = "KS_TrJOQB-g";
+const YOUTUBE_VOCAL_START = 80;
+const YOUTUBE_EMBED = `https://www.youtube.com/embed/${YOUTUBE_ID}?start=${YOUTUBE_VOCAL_START}`;
+let youtubePlayer = null;
+let youtubeReady = false;
+
+const phrasesEl = document.getElementById("phrases");
+const loveBtn = document.getElementById("loveBtn");
+const gallery = document.getElementById("gallery");
+const slidesEl = document.getElementById("slides");
+const captionEl = document.getElementById("galleryCaption");
+const kickerEl = document.getElementById("galleryKicker");
+const youtubeHost = document.getElementById("youtubeHost");
+const loveHint = document.getElementById("loveHint");
+const finaleEl = document.getElementById("finale");
+
+const phraseNodes = [];
+let started = false;
+let galleryIndex = 0;
+let galleryTimer = null;
+let layoutTargets = [];
+
+function isMobile() {
+  return window.innerWidth < 700;
+}
+
+function createPhrases() {
+  phrasesEl.innerHTML = "";
+  phraseNodes.length = 0;
+
+  PHRASES.forEach((text) => {
+    const el = document.createElement("span");
+    el.className = "phrase";
+    el.textContent = text;
+    el.style.setProperty("--tilt", `${(Math.random() * 10 - 5).toFixed(2)}deg`);
+    phrasesEl.appendChild(el);
+    phraseNodes.push(el);
+  });
+}
+
+function measurePhrases() {
+  return phraseNodes.map((el) => ({
+    w: Math.ceil(el.offsetWidth),
+    h: Math.ceil(el.offsetHeight),
+  }));
+}
+
+function centerKeepOut() {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const mobile = isMobile();
+  const width = Math.min(vw * (mobile ? 0.78 : 0.4), mobile ? 300 : 540);
+  const height = mobile ? 130 : 170;
+  return {
+    left: (vw - width) / 2,
+    right: (vw + width) / 2,
+    top: (vh - height) / 2,
+    bottom: (vh + height) / 2,
+  };
+}
+
+function rand(min, max) {
+  return min + Math.random() * (max - min);
+}
+
+function phraseBox(xPct, yPct, size) {
+  const cx = (window.innerWidth * xPct) / 100;
+  const cy = (window.innerHeight * yPct) / 100;
+  return {
+    left: cx - size.w / 2,
+    right: cx + size.w / 2,
+    top: cy - size.h / 2,
+    bottom: cy + size.h / 2,
+  };
+}
+
+function boxesOverlap(a, b, gap) {
+  return !(
+    a.right + gap < b.left ||
+    a.left - gap > b.right ||
+    a.bottom + gap < b.top ||
+    a.top - gap > b.bottom
+  );
+}
+
+function hitsCenter(box, keepOut) {
+  return !(
+    box.right < keepOut.left ||
+    box.left > keepOut.right ||
+    box.bottom < keepOut.top ||
+    box.top > keepOut.bottom
+  );
+}
+
+function randomCandidate(size, index) {
+  const mobile = isMobile();
+  const marginX = Math.max(6, ((size.w / 2 + 8) / window.innerWidth) * 100);
+  const marginY = Math.max(5, ((size.h / 2 + 8) / window.innerHeight) * 100);
+  const mode = index % 5;
+
+  if (mode === 0) {
+    const edge = Math.floor(rand(0, 4));
+    if (edge === 0) return { x: rand(marginX, 100 - marginX), y: rand(marginY, marginY + 12) };
+    if (edge === 1) return { x: rand(marginX, 100 - marginX), y: rand(100 - marginY - 12, 100 - marginY) };
+    if (edge === 2) return { x: rand(marginX, marginX + 14), y: rand(marginY, 100 - marginY) };
+    return { x: rand(100 - marginX - 14, 100 - marginX), y: rand(marginY, 100 - marginY) };
+  }
+
+  if (mode === 1) {
+    const angle = rand(0, Math.PI * 2);
+    const radius = rand(mobile ? 28 : 24, mobile ? 40 : 38);
+    return {
+      x: 50 + Math.cos(angle) * radius,
+      y: 50 + Math.sin(angle) * radius * 0.86,
+    };
+  }
+
+  return {
+    x: rand(marginX, 100 - marginX),
+    y: rand(marginY, 100 - marginY),
+  };
+}
+
+function layoutPhrases() {
+  const mobile = isMobile();
+  const gap = mobile ? 6 : 10;
+  const keepOut = centerKeepOut();
+  const sizes = measurePhrases();
+  const targets = new Array(phraseNodes.length);
+  const placed = [];
+
+  phraseNodes.forEach((_, index) => {
+    const size = sizes[index];
+    let chosen = null;
+
+    for (let attempt = 0; attempt < 80; attempt += 1) {
+      const candidate = randomCandidate(size, index + attempt);
+      const box = phraseBox(candidate.x, candidate.y, size);
+      const inside =
+        box.left >= 4 &&
+        box.top >= 4 &&
+        box.right <= window.innerWidth - 4 &&
+        box.bottom <= window.innerHeight - 4;
+      if (!inside || hitsCenter(box, keepOut)) continue;
+      if (placed.some((other) => boxesOverlap(box, other, gap))) continue;
+      chosen = { x: candidate.x, y: candidate.y, box };
+      break;
+    }
+
+    if (!chosen) {
+      const fallback = randomCandidate(size, index);
+      chosen = {
+        x: Math.min(92, Math.max(8, fallback.x)),
+        y: Math.min(92, Math.max(8, fallback.y)),
+        box: phraseBox(fallback.x, fallback.y, size),
+      };
+    }
+
+    targets[index] = { x: chosen.x, y: chosen.y };
+    placed.push(chosen.box);
+  });
+
+  layoutTargets = targets;
+  return targets;
+}
+
+function layoutFits(targets) {
+  return targets.length === phraseNodes.length && targets.every(Boolean);
+}
+
+function layoutPhrasesFitted() {
+  const root = document.documentElement;
+  let size = isMobile() ? 0.62 : 0.92;
+  let targets = [];
+
+  for (let attempt = 0; attempt < 8; attempt += 1) {
+    root.style.setProperty("--phrase-size", `${size}rem`);
+    targets = layoutPhrases();
+    if (layoutFits(targets)) return targets;
+    size = Math.max(0.46, size - 0.06);
+  }
+
+  return targets;
+}
+
+function setPhrasePosition(el, x, y, opacity) {
+  el.style.left = `${x}%`;
+  el.style.top = `${y}%`;
+  el.style.opacity = String(opacity);
+}
+
+function entryFromOutside(target, size, index) {
+  const mode = index % 8;
+  const driftX = rand(-8, 8);
+  const driftY = rand(-8, 8);
+
+  if (mode === 0) return { x: -12, y: Math.min(92, Math.max(8, target.y + driftY)) };
+  if (mode === 1) return { x: 112, y: Math.min(92, Math.max(8, target.y + driftY)) };
+  if (mode === 2) return { x: Math.min(92, Math.max(8, target.x + driftX)), y: -12 };
+  if (mode === 3) return { x: Math.min(92, Math.max(8, target.x + driftX)), y: 112 };
+  if (mode === 4) return { x: -14, y: -14 };
+  if (mode === 5) return { x: 114, y: -14 };
+  if (mode === 6) return { x: -14, y: 114 };
+  return { x: 114, y: 114 };
+}
+
+function revealAndSpread() {
+  const targets = layoutPhrasesFitted();
+  const sizes = measurePhrases();
+  const count = Math.max(1, phraseNodes.length - 1);
+
+  phraseNodes.forEach((el, index) => {
+    const target = targets[index] || { x: 50, y: 50 };
+    const start = entryFromOutside(target, sizes[index] || { w: 80, h: 18 }, index);
+    el.classList.remove("is-settled");
+    setPhrasePosition(el, start.x, start.y, 1);
+  });
+
+  phrasesEl.classList.add("is-visible");
+
+  phraseNodes.forEach((el, index) => {
+    const target = targets[index] || { x: 50, y: 50 };
+    const start = entryFromOutside(target, sizes[index] || { w: 80, h: 18 }, index);
+    const delay = Math.round((index / count) * 2800);
+    const duration = Math.max(6200, SPREAD_MS - delay);
+
+    el.animate(
+      [
+        { left: `${start.x}%`, top: `${start.y}%`, opacity: 1 },
+        { left: `${target.x}%`, top: `${target.y}%`, opacity: 1 },
+      ],
+      {
+        duration,
+        delay,
+        easing: "cubic-bezier(0.16, 0.84, 0.32, 1)",
+        fill: "forwards",
+      }
+    ).finished.then(() => {
+      setPhrasePosition(el, target.x, target.y, 1);
+      el.classList.add("is-settled");
+    }).catch(() => {
+      setPhrasePosition(el, target.x, target.y, 1);
+      el.classList.add("is-settled");
+    });
+  });
+}
+
+function reflowPhrases() {
+  if (!started) return;
+  const targets = layoutPhrasesFitted();
+  phraseNodes.forEach((el, index) => {
+    const target = targets[index];
+    if (!target) return;
+    el.getAnimations().forEach((animation) => animation.cancel());
+    setPhrasePosition(el, target.x, target.y, 1);
+    el.classList.add("is-settled");
+  });
+}
+
+function createPlaceholderSvg(index, title) {
+  const palettes = [
+    ["#ffd0d6", "#c81e3a", "#4a0712"],
+    ["#ffe0c8", "#d4483a", "#3d0a14"],
+    ["#ffd6e8", "#b5173a", "#2f0610"],
+    ["#ffe8d6", "#e05a4f", "#4a1018"],
+    ["#f8d0dc", "#a31232", "#28050c"],
+    ["#ffdede", "#c42a45", "#3a0812"],
+  ];
+  const [light, mid, dark] = palettes[index % palettes.length];
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${light}"/>
+          <stop offset="55%" stop-color="${mid}"/>
+          <stop offset="100%" stop-color="${dark}"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="1000" fill="url(#g)"/>
+      <circle cx="400" cy="430" r="150" fill="rgba(255,255,255,0.12)"/>
+      <path d="M400 560 C250 450 250 320 340 300 C380 290 400 330 400 330 C400 330 420 290 460 300 C550 320 550 450 400 560 Z" fill="rgba(255,248,246,0.88)"/>
+      <text x="400" y="760" text-anchor="middle" fill="#fff8f6" font-family="Georgia, serif" font-size="42">${title}</text>
+      <text x="400" y="820" text-anchor="middle" fill="rgba(255,248,246,0.75)" font-family="Georgia, serif" font-size="24">foto ${index + 1}</text>
+    </svg>
+  `)}`;
+}
+
+function buildGallery() {
+  slidesEl.dataset.format = "portrait";
+  slidesEl.innerHTML = "";
+  GALLERY.forEach((item, index) => {
+    const slide = document.createElement("figure");
+    slide.className = `slide slide-${item.group}`;
+    slide.dataset.group = item.group;
+    const img = document.createElement("img");
+    img.src = item.src;
+    img.alt = `${item.caption} (${item.file})`;
+    img.dataset.file = item.file;
+    img.addEventListener("error", () => {
+      if (item.fallback && img.src.indexOf(item.fallback) === -1) {
+        img.src = item.fallback;
+        return;
+      }
+      img.src = createPlaceholderSvg(index, item.caption);
+    });
+    slide.appendChild(img);
+    slidesEl.appendChild(slide);
+  });
+}
+
+function showSlide(index) {
+  const slides = [...slidesEl.querySelectorAll(".slide")];
+  const previous = galleryIndex;
+  galleryIndex = index;
+  slides.forEach((slide, i) => {
+    slide.classList.toggle("is-active", i === index);
+    slide.classList.toggle("is-leaving", i === previous && previous !== index);
+  });
+  const item = GALLERY[index];
+  captionEl.textContent = item.caption;
+  if (kickerEl) {
+    kickerEl.textContent =
+      item.group === "smile"
+        ? "os sorrisos"
+        : item.group === "outing"
+          ? "nossos passeios"
+          : item.group === "halloween"
+            ? "Halloween"
+            : item.group === "trip"
+              ? "Florianópolis"
+              : "o começo";
+  }
+  gallery.dataset.group = item.group;
+}
+
+function renderFinaleMessage() {
+  if (!finaleEl) return;
+  const body = finaleEl.querySelector("#finaleMessage");
+  if (!body) return;
+  body.innerHTML = "";
+  FINALE_PARAGRAPHS.forEach((paragraph) => {
+    const line = document.createElement("p");
+    line.className = "finale-paragraph";
+    line.textContent = paragraph;
+    body.appendChild(line);
+  });
+}
+
+function showFinale() {
+  if (!finaleEl) return;
+  window.clearInterval(galleryTimer);
+  renderFinaleMessage();
+  const frame = gallery.querySelector(".gallery-frame");
+  if (frame) frame.hidden = true;
+  finaleEl.hidden = false;
+  requestAnimationFrame(() => finaleEl.classList.add("is-visible"));
+}
+
+function startGallery() {
+  gallery.hidden = false;
+  galleryIndex = -1;
+  requestAnimationFrame(() => gallery.classList.add("is-visible"));
+  showSlide(0);
+  galleryTimer = window.setInterval(() => {
+    if (galleryIndex >= GALLERY.length - 1) {
+      showFinale();
+      return;
+    }
+    const previous = galleryIndex;
+    showSlide(galleryIndex + 1);
+    window.setTimeout(() => {
+      const leaving = slidesEl.querySelectorAll(".slide")[previous];
+      if (leaving) leaving.classList.remove("is-leaving");
+    }, 1100);
+  }, SLIDE_MS);
+}
+
+function pauseYouTubeIfIdle() {
+  if (!started && youtubePlayer && typeof youtubePlayer.pauseVideo === "function") {
+    youtubePlayer.pauseVideo();
+  }
+}
+
+function createYouTubePlayer() {
+  if (youtubePlayer || !youtubeHost || !window.YT || !window.YT.Player) return;
+  const playerVars = {
+    playsinline: 1,
+    rel: 0,
+    modestbranding: 1,
+    controls: 0,
+    disablekb: 1,
+    fs: 0,
+    loop: 1,
+    playlist: YOUTUBE_ID,
+    enablejsapi: 1,
+    start: YOUTUBE_VOCAL_START,
+  };
+  if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+    playerVars.origin = window.location.origin;
+  }
+  youtubePlayer = new window.YT.Player(youtubeHost, {
+    videoId: YOUTUBE_ID,
+    width: 240,
+    height: 240,
+    playerVars,
+    events: {
+      onReady: (event) => {
+        youtubeReady = true;
+        if (started) {
+          seekYouTube(YOUTUBE_VOCAL_START);
+          return;
+        }
+        event.target.cueVideoById({
+          videoId: YOUTUBE_ID,
+          startSeconds: YOUTUBE_VOCAL_START,
+        });
+        event.target.pauseVideo();
+      },
+      onStateChange: (event) => {
+        if (!started && event.data === window.YT.PlayerState.PLAYING) {
+          event.target.pauseVideo();
+        }
+        if (started && event.data === window.YT.PlayerState.ENDED) {
+          event.target.seekTo(YOUTUBE_VOCAL_START, true);
+          event.target.playVideo();
+        }
+      },
+    },
+  });
+}
+
+function loadYouTubeApi() {
+  if (window.YT && window.YT.Player) {
+    createYouTubePlayer();
+    return;
+  }
+  const previousReady = window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady = () => {
+    if (typeof previousReady === "function") previousReady();
+    createYouTubePlayer();
+  };
+  if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+  }
+}
+
+function seekYouTube(seconds) {
+  if (!youtubeReady || !youtubePlayer) return;
+  youtubePlayer.seekTo(seconds, true);
+  youtubePlayer.unMute();
+  youtubePlayer.setVolume(100);
+  youtubePlayer.playVideo();
+}
+
+function startMusic() {
+  loadYouTubeApi();
+  seekYouTube(YOUTUBE_VOCAL_START);
+}
+
+function startExperience() {
+  if (started) return;
+  started = true;
+  loveBtn.classList.add("is-started");
+  if (loveHint) loveHint.classList.add("is-started");
+  startMusic();
+  revealAndSpread();
+
+  window.setTimeout(() => {
+    startGallery();
+  }, SPREAD_MS + 500);
+}
+
+createPhrases();
+buildGallery();
+renderFinaleMessage();
+loadYouTubeApi();
+window.setInterval(pauseYouTubeIfIdle, 800);
+
+loveBtn.addEventListener("click", startExperience);
+if (loveHint) loveHint.addEventListener("click", startExperience);
+window.addEventListener("resize", () => {
+  window.clearTimeout(window.__phraseResizeTimer);
+  window.__phraseResizeTimer = window.setTimeout(reflowPhrases, 120);
+});
